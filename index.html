@@ -4,40 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Thousand Dreams — Khun Tech</title>
-<meta name="description" content="A Thousand Dreams: 1,000 Myanmar dream cards, Thai Government Lottery results and ticket check. Myanmar · English · ไทย.">
+<meta name="description" content="A Thousand Dreams: 1,000 Myanmar dream cards, a Myanmar dream dictionary, Thai Government Lottery results and ticket check. Android · iPhone · iPad. Myanmar · English · ไทย.">
 <meta property="og:title" content="A Thousand Dreams">
-<meta property="og:description" content="1,000 Myanmar dream cards · Thai Government Lottery results · Ticket check">
+<meta property="og:description" content="1,000 Myanmar dream cards · Dream dictionary · Thai Government Lottery results · Ticket check">
 <meta property="og:image" content="https://khunok.github.io/img/icon-256.png">
+<meta name="theme-color" content="#0B1222">
 <link rel="icon" type="image/png" href="img/favicon-48.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Noto+Sans+Myanmar:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #14112B;
-    --bg2: #1F1A40;
-    --line: #3A3366;
-    --text: #F3EEFF;
-    --muted: #B6AED6;
+    --bg: #0B1222;
+    --bg2: #111C33;
+    --glass: rgba(255,255,255,.045);
+    --line: rgba(255,255,255,.10);
+    --text: #EEF3FF;
+    --muted: #A5B1CC;
     --gold: #FFC15A;
-    --gold2: #F5A623;
-    --card: #FFF6E6;
-    --ink: #2A2350;
+    --teal: #4FD1C5;
+    --ink: #1B1640;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; overflow-x: hidden;
     font-family: "Outfit", "Noto Sans Myanmar", "Noto Sans Thai", system-ui, sans-serif;
-    line-height: 1.7;
-    overflow-x: hidden;
   }
-  /* soft starry sky, drawn in CSS (no images) */
-  .sky {
-    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  img { max-width: 100%; }
+  a { color: inherit; }
+
+  /* background: soft aurora + stars, CSS only */
+  .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background:
       radial-gradient(1.5px 1.5px at 12% 18%, #fff8 50%, transparent 51%),
       radial-gradient(1px 1px at 28% 72%, #fff6 50%, transparent 51%),
@@ -46,204 +45,297 @@
       radial-gradient(1.5px 1.5px at 78% 82%, #fff6 50%, transparent 51%),
       radial-gradient(2px 2px at 88% 22%, #ffd98a88 50%, transparent 51%),
       radial-gradient(1px 1px at 8% 92%, #fff5 50%, transparent 51%),
-      radial-gradient(1px 1px at 52% 58%, #fff5 50%, transparent 51%),
-      radial-gradient(900px 600px at 50% -10%, #2b2460 0%, transparent 70%),
+      radial-gradient(900px 600px at 85% -5%, #4fd1c522 0%, transparent 65%),
+      radial-gradient(800px 600px at 5% 10%, #6b4fd133 0%, transparent 65%),
+      radial-gradient(900px 700px at 50% 110%, #ffc15a14 0%, transparent 70%),
       var(--bg);
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .sky { animation: twinkle 6s ease-in-out infinite alternate; }
-    @keyframes twinkle { from { opacity: .85; } to { opacity: 1; } }
-  }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-  header.top {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px 0;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(11,18,34,.72); border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
   .brand img { width: 32px; height: 32px; border-radius: 9px; }
-  .brand span { white-space: nowrap; }
+  .brand span { white-space: nowrap; font-family: "Outfit", sans-serif; }
   @media (max-width: 430px) { .brand span { display: none; } }
-  .langs { display: flex; gap: 4px; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
-  .langs button {
-    border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px;
-    padding: 4px 12px; border-radius: 999px; cursor: pointer;
-  }
+  .langs { display: flex; gap: 4px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+  .langs button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px;
+    padding: 3px 12px; border-radius: 999px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: var(--gold); color: var(--ink); font-weight: 700; }
 
-  .hero { text-align: center; padding: 40px 0 24px; }
-  .hero .icon {
-    width: 128px; height: 128px; border-radius: 30px;
-    box-shadow: 0 18px 50px #000a, 0 0 0 1px #ffffff14;
-  }
-  h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.15; margin: 22px 0 8px; font-weight: 700; }
-  .tag { color: var(--gold); font-weight: 700; font-size: clamp(17px, 2.6vw, 22px); margin: 0 0 6px; }
-  .sub { color: var(--muted); max-width: 620px; margin: 0 auto; font-size: 16px; }
-  .cta {
-    display: inline-flex; align-items: center; gap: 10px; margin-top: 26px;
-    background: var(--gold); color: var(--ink); text-decoration: none; font-weight: 700;
-    padding: 13px 26px; border-radius: 14px; font-size: 17px;
-    box-shadow: 0 10px 30px #f5a62340;
-  }
-  .cta:hover { background: #ffcf7a; }
-  .stores { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:26px; }
-  .store { display:inline-flex; align-items:center; gap:12px; background:#000; color:#fff; text-decoration:none;
-    padding:9px 22px 9px 16px; border-radius:12px; border:1px solid #ffffff40; min-width:190px; }
-  .store:hover { border-color:#ffffffa0; }
-  .store svg { width:28px; height:28px; flex:none; }
-  .store > span { text-align:left; }
-  .store small { display:block; font-size:.72rem; opacity:.8; line-height:1.2; }
-  .store b { display:block; font-size:1.15rem; line-height:1.3; }
-  .cta svg { width: 20px; height: 20px; }
-  .meta { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 64px 0 40px; }
+  .hero .icon { display: block; width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 14px 40px #000a, 0 0 0 1px #ffffff1a; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; margin: 18px 0 0; padding: 4px 14px; border-radius: 999px;
+    background: #4fd1c51a; border: 1px solid #4fd1c540; color: var(--teal); font-size: 14px; font-weight: 600; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  h1 { font-family: "Outfit", sans-serif; font-weight: 800; font-size: clamp(40px, 6.4vw, 68px); line-height: 1.05;
+    margin: 14px 0 14px; letter-spacing: -1px;
+    background: linear-gradient(120deg, #fff 30%, #FFD98A 70%, #FFC15A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { font-weight: 700; font-size: clamp(18px, 2.4vw, 23px); margin: 0 0 8px; line-height: 1.5; }
+  .sub { color: var(--muted); max-width: 560px; margin: 0; font-size: 16.5px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .store { display: inline-flex; align-items: center; gap: 12px; background: #000; color: #fff; text-decoration: none;
+    padding: 9px 22px 9px 16px; border-radius: 12px; border: 1px solid #ffffff40; min-width: 190px; transition: transform .15s, border-color .15s; }
+  .store:hover { border-color: #ffffffa0; transform: translateY(-2px); }
+  .store svg { width: 28px; height: 28px; flex: none; }
+  .store > span { text-align: left; }
+  .store small { display: block; font-size: .72rem; opacity: .8; line-height: 1.2; }
+  .store b { display: block; font-size: 1.15rem; line-height: 1.3; font-family: "Outfit", sans-serif; }
+  .meta { color: var(--muted); font-size: 13.5px; margin-top: 12px; }
 
-  .shots {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
-    margin: 40px auto 10px; max-width: 900px;
-  }
-  .shots img {
-    width: 100%; height: auto; display: block; border-radius: 22px;
-    border: 1px solid var(--line); background: var(--bg2);
-  }
-  @media (max-width: 640px) {
-    .shots { grid-template-columns: repeat(3, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-    .shots img { scroll-snap-align: center; }
-  }
+  /* phones */
+  .phone { position: relative; width: 100%; max-width: 290px; border-radius: 40px; padding: 9px;
+    background: linear-gradient(160deg, #2a3550, #0d1426); box-shadow: 0 30px 80px #000c, inset 0 0 0 1px #ffffff22; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 32px; }
+  .hero-phones { position: relative; height: 600px; }
+  .hero-phones .phone { position: absolute; }
+  .hero-phones .p1 { right: 26%; top: 0; z-index: 2; transform: rotate(-4deg); }
+  .hero-phones .p2 { right: 0; top: 70px; width: 62%; max-width: 250px; transform: rotate(6deg); opacity: .95; }
+  .glow { position: absolute; inset: 15% 5% 10% 10%; background: radial-gradient(closest-side, #4fd1c540, transparent); filter: blur(20px); }
 
-  h2 { font-size: 24px; margin: 46px 0 16px; text-align: center; }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
-  .feature {
-    background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
-  }
-  .feature .ic {
-    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-    background: #ffc15a1f; color: var(--gold); margin-bottom: 10px;
-  }
-  .feature .ic svg { width: 22px; height: 22px; }
-  .feature h3 { margin: 0 0 4px; font-size: 17px; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 30px 0 10px; }
+  .stat { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 18px; text-align: center; }
+  .stat b { display: block; font-family: "Outfit", sans-serif; font-size: 34px; line-height: 1.1; color: var(--gold); }
+  .stat span { color: var(--muted); font-size: 14px; }
 
-  .note {
-    margin: 36px auto 0; max-width: 760px; text-align: center; color: var(--muted); font-size: 14px;
-    border-top: 1px solid var(--line); padding-top: 20px;
-  }
-  footer { padding: 26px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+  /* sections */
+  h2 { font-size: clamp(26px, 3.6vw, 36px); line-height: 1.35; margin: 0 0 12px; }
+  .kicker { color: var(--teal); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-family: "Outfit", sans-serif; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 70px 0; border-top: 1px solid var(--line); }
+  .row.flip .text { order: 2; }
+  .row .media { display: flex; justify-content: center; align-items: flex-start; gap: 18px; position: relative; }
+  .row .media .phone { max-width: 270px; }
+  .row .media.duo .phone { max-width: 230px; }
+  .row .media.duo .phone:last-child { margin-top: 48px; }
+  .row p { color: var(--muted); font-size: 16.5px; margin: 0 0 14px; }
+  ul.ticks { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+  ul.ticks li { position: relative; padding-left: 32px; }
+  ul.ticks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 20px; height: 20px; border-radius: 6px;
+    background: #ffc15a22 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC15A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/13px no-repeat; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 10px 0 70px; }
+  .tile { background: var(--glass); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .tile .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: #ffc15a1f; color: var(--gold); margin-bottom: 12px; }
+  .tile .ic svg { width: 22px; height: 22px; }
+  .tile h3 { margin: 0 0 4px; font-size: 17.5px; }
+  .tile p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .note { margin: 0 auto; max-width: 780px; text-align: center; color: var(--muted); font-size: 14px;
+    background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
+  .more-h { text-align: center; margin: 60px 0 16px; font-size: 22px; }
+  .more { display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit; max-width: 780px; margin: 0 auto;
+    background: linear-gradient(135deg, #22B08A, #0A4A40); border-radius: 22px; padding: 18px 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: transform .15s; }
+  .more:hover { transform: translateY(-2px); }
+  .more img { width: 72px; height: 72px; border-radius: 18px; flex: 0 0 auto; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+  .more h3 { margin: 0 0 2px; font-size: 18px; color: #fff; }
+  .more p { margin: 0; font-size: 14.5px; color: rgba(255,255,255,.88); }
+  .more .go { margin-left: auto; font-size: 26px; color: #FFE38F; }
+  .more .badge { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; color: #0A4A40; background: #FFE38F; border-radius: 999px; padding: 2px 10px; }
+  footer { padding: 40px 0 46px; text-align: center; color: var(--muted); font-size: 14px; }
   footer a { color: var(--gold); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
   footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 10px; }
 
-  .more { display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit;
-          background:linear-gradient(135deg,#22B08A,#0A4A40); border-radius:22px; padding:18px 20px;
-          box-shadow:0 10px 30px rgba(0,0,0,.25); transition:transform .15s; }
-  .more:hover { transform:translateY(-2px); }
-  .more img { width:72px; height:72px; border-radius:18px; flex:0 0 auto; box-shadow:0 6px 16px rgba(0,0,0,.25); }
-  .more h3 { margin:0 0 2px; font-size:18px; color:#fff; }
-  .more p { margin:0; font-size:14.5px; color:rgba(255,255,255,.88); }
-  .more .go { margin-left:auto; font-size:26px; color:#FFE38F; }
-  .more .badge { display:inline-block; margin-top:6px; font-size:12px; font-weight:700; color:#0A4A40;
-                 background:#FFE38F; border-radius:999px; padding:2px 10px; }
+  /* reveal on scroll (only when JS runs and motion is OK) */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .js .rv.in { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+    .hero .sub { margin: 0 auto; }
+    .hero .icon { margin: 0 auto; }
+    .stores { justify-content: center; }
+    .hero-phones { height: 470px; max-width: 380px; margin: 0 auto; width: 100%; }
+    .hero-phones .p1 { right: auto; left: 2%; width: 62%; }
+    .hero-phones .p2 { width: 52%; top: 50px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 1fr; gap: 30px; padding: 50px 0; }
+    .row.flip .text { order: 0; }
+    .row .media .phone { max-width: 240px; }
+    .row .media.duo .phone { max-width: 46%; }
+    .grid3 { grid-template-columns: 1fr; }
+  }
+
   [data-l] { display: none; }
   html[lang="my"] [data-l="my"], html[lang="en"] [data-l="en"], html[lang="th"] [data-l="th"] { display: revert; }
   html[lang="my"] body { font-family: "Noto Sans Myanmar", "Outfit", system-ui, sans-serif; }
   html[lang="th"] body { font-family: "Noto Sans Thai", "Outfit", system-ui, sans-serif; }
-  h1 { font-family: "Outfit", system-ui, sans-serif; }
+  html[lang="my"] h2, html[lang="my"] .tag { line-height: 1.7; }
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
 
-<div class="wrap">
-  <header class="top">
-    <div class="brand"><img src="img/icon-256.png" alt=""><span>A Thousand Dreams</span></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon-256.png" alt=""><span>A Thousand Dreams</span></a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-set="my" aria-pressed="true">မြန်မာ</button>
       <button type="button" data-set="en" aria-pressed="false">EN</button>
       <button type="button" data-set="th" aria-pressed="false">ไทย</button>
     </div>
-  </header>
+  </div>
+</header>
 
+<main class="wrap">
   <section class="hero">
-    <img class="icon" src="img/icon-256.png" width="128" height="128" alt="A Thousand Dreams app icon">
-    <h1>A Thousand Dreams</h1>
-    <p class="tag">
-      <span data-l="my">အိပ်မက် ၁၀၀၀ နှင့် ထိုင်းအစိုးရထီ ရလဒ်</span>
-      <span data-l="en">1,000 dream cards &amp; Thai Government Lottery results</span>
-      <span data-l="th">ไพ่ความฝัน 1,000 ใบ และผลสลากกินแบ่งรัฐบาล</span>
-    </p>
-    <p class="sub">
-      <span data-l="my">မြန်မာ့ရိုးရာ အိပ်မက် ၁၀၀၀ ကို ပုံ၊ နာမည်နှင့် အိပ်မက်ဂဏန်းဖြင့် လွယ်လွယ်ကူကူ ရှာဖွေကြည့်ရှုနိုင်ပါသည်။</span>
-      <span data-l="en">Browse 1,000 traditional Myanmar dream cards with pictures, names and dream numbers — quick and simple.</span>
-      <span data-l="th">ค้นหาไพ่ความฝันแบบดั้งเดิมของเมียนมา 1,000 ใบ พร้อมรูป ชื่อ และเลขความฝัน ได้ง่ายและรวดเร็ว</span>
-    </p>
-    <div class="stores">
-    <a class="store" href="https://play.google.com/store/apps/details?id=com.khuntech.athousanddreams" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#EA4335" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
-      <span>
-        <small><span data-l="my">ယခု ရယူရန်</span><span data-l="en">Get it on</span><span data-l="th">ดาวน์โหลดบน</span></small>
-        <b>Google Play</b>
-      </span>
-    </a>
-    <a class="store" href="https://apps.apple.com/app/id6841050368" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8 0 0-2.5-1-2.5-4.2zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-      <span>
-        <small><span data-l="my">ယခု ရယူရန်</span><span data-l="en">Download on the</span><span data-l="th">ดาวน์โหลดบน</span></small>
-        <b>App Store</b>
-      </span>
-    </a>
+    <div>
+      <img class="icon" src="img/icon-256.png" width="84" height="84" alt="A Thousand Dreams app icon">
+      <div class="pill"><i></i>
+        <span data-l="my">ယခု iPhone နှင့် iPad တွင်လည်း ရပြီ</span>
+        <span data-l="en">Now on iPhone &amp; iPad</span>
+        <span data-l="th">พร้อมใช้บน iPhone และ iPad แล้ว</span>
+      </div>
+      <h1>A Thousand Dreams</h1>
+      <p class="tag">
+        <span data-l="my">အိပ်မက်ကတ် ၁၀၀၀၊ အိပ်မက်အဘိဓာန် နှင့် ထိုင်းအစိုးရထီ ရလဒ်</span>
+        <span data-l="en">1,000 dream cards, a dream dictionary &amp; Thai Government Lottery results</span>
+        <span data-l="th">ไพ่ความฝัน 1,000 ใบ พจนานุกรมความฝัน และผลสลากกินแบ่งรัฐบาล</span>
+      </p>
+      <p class="sub">
+        <span data-l="my">မြန်မာ့ရိုးရာ အိပ်မက်ကတ် ၁၀၀၀ ကို ပုံ၊ နာမည်နှင့် အိပ်မက်ဂဏန်းဖြင့် ရှာဖွေကြည့်ရှုပါ။ app တစ်ခုတည်းမှာ မြန်မာ၊ English၊ ไทย ဘာသာ ၃ မျိုး။</span>
+        <span data-l="en">Browse 1,000 traditional Myanmar dream cards with pictures, names and dream numbers — in Myanmar, English and Thai, all in one app.</span>
+        <span data-l="th">ค้นหาไพ่ความฝันแบบดั้งเดิมของเมียนมา 1,000 ใบ พร้อมรูป ชื่อ และเลขความฝัน ใช้ได้ทั้งภาษาเมียนมา อังกฤษ และไทย ในแอปเดียว</span>
+      </p>
+      <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.khuntech.athousanddreams" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 1.8c.3-.2.8-.2 1.2 0l12 6.8-3.4 3.4z"/><path fill="#EA4335" d="M13.4 12l3.4 3.4-12 6.8c-.4.2-.9.2-1.2 0z"/></svg>
+          <span><small><span data-l="my">ယခု ရယူရန်</span><span data-l="en">Get it on</span><span data-l="th">ดาวน์โหลดบน</span></small><b>Google Play</b></span>
+        </a>
+        <a class="store" href="https://apps.apple.com/app/id6841050368" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.2 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8 0 0-2.5-1-2.5-4.2zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+          <span><small><span data-l="my">ယခု ရယူရန်</span><span data-l="en">Download on the</span><span data-l="th">ดาวน์โหลดบน</span></small><b>App Store</b></span>
+        </a>
+      </div>
+      <div class="meta">
+        <span data-l="my">Android · iPhone · iPad · အခမဲ့ · ကြော်ငြာ မရှိ (iOS) · အကောင့် မလို</span>
+        <span data-l="en">Android · iPhone · iPad · Free · No ads on iOS · No account needed</span>
+        <span data-l="th">Android · iPhone · iPad · ฟรี · ไม่มีโฆษณาบน iOS · ไม่ต้องสมัครบัญชี</span>
+      </div>
     </div>
-    <div class="meta">
-      <span data-l="my">Android · iPhone · iPad · အခမဲ့ · မြန်မာ၊ အင်္ဂလိပ်၊ ထိုင်း ဘာသာ</span>
-      <span data-l="en">Android · iPhone · iPad · Free · Myanmar, English, Thai</span>
-      <span data-l="th">Android · iPhone · iPad · ฟรี · ภาษาเมียนมา อังกฤษ ไทย</span>
-    </div>
-
-    <div class="shots">
-      <img src="img/01_home.webp" width="480" height="597" loading="lazy" alt="Dream cards home screen">
-      <img src="img/03_card.webp" width="480" height="597" loading="lazy" alt="Dream card detail">
-      <img src="img/04_lottery.webp" width="480" height="597" loading="lazy" alt="Lottery results screen">
+    <div class="hero-phones" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone p1"><img src="img/s-card.webp" width="600" height="1304" alt=""></div>
+      <div class="phone p2"><img src="img/s-results.webp" width="600" height="1304" alt=""></div>
     </div>
   </section>
 
-  <h2>
-    <span data-l="my">အဓိက လုပ်ဆောင်ချက်များ</span>
-    <span data-l="en">What you can do</span>
-    <span data-l="th">ฟีเจอร์หลัก</span>
-  </h2>
-  <section class="features">
-    <div class="feature">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-      <h3><span data-l="my">အိပ်မက် ၁၀၀၀</span><span data-l="en">1,000 dream cards</span><span data-l="th">ไพ่ความฝัน 1,000 ใบ</span></h3>
-      <p><span data-l="my">အိပ်မက်အမည် (သို့) အိပ်မက်ဂဏန်းဖြင့် ရှာနိုင်ပါသည်။</span><span data-l="en">Search by dream name or dream number.</span><span data-l="th">ค้นหาด้วยชื่อความฝันหรือเลขความฝัน</span></p>
+  <section class="stats rv">
+    <div class="stat"><b>1,000</b><span data-l="my">အိပ်မက်ကတ်</span><span data-l="en">dream cards</span><span data-l="th">ไพ่ความฝัน</span></div>
+    <div class="stat"><b>440</b><span data-l="my">အိပ်မက် အဓိပ္ပာယ်</span><span data-l="en">dream meanings</span><span data-l="th">ความหมายความฝัน</span></div>
+    <div class="stat"><b>15</b><span data-l="my">Theme အရောင်</span><span data-l="en">themes</span><span data-l="th">ธีม</span></div>
+    <div class="stat"><b>3</b><span data-l="my">ဘာသာစကား</span><span data-l="en">languages</span><span data-l="th">ภาษา</span></div>
+  </section>
+
+  <!-- 1. dream cards -->
+  <section class="row rv">
+    <div class="text">
+      <div class="kicker">Dream cards</div>
+      <h2><span data-l="my">အိပ်မက်ကတ် ၁၀၀၀</span><span data-l="en">1,000 dream cards</span><span data-l="th">ไพ่ความฝัน 1,000 ใบ</span></h2>
+      <p><span data-l="my">မြန်မာ့ရိုးရာ အိပ်မက်ကတ်တိုင်းကို ပုံရိပ်အသစ်များဖြင့် ကြည့်ရှုနိုင်ပါသည်။</span><span data-l="en">Every traditional Myanmar dream card, with fresh new pictures.</span><span data-l="th">ไพ่ความฝันแบบดั้งเดิมของเมียนมาทุกใบ พร้อมภาพใหม่</span></p>
+      <ul class="ticks">
+        <li><span data-l="my">Realistic 3D ပုံ (သို့) မူလပုံ ရွေးနိုင်</span><span data-l="en">Realistic 3D or classic pictures</span><span data-l="th">เลือกภาพแบบ Realistic 3D หรือแบบดั้งเดิม</span></li>
+        <li><span data-l="my">အမည် (သို့) အိပ်မက်ဂဏန်းဖြင့် ရှာနိုင်</span><span data-l="en">Search by name or dream number</span><span data-l="th">ค้นหาด้วยชื่อหรือเลขความฝัน</span></li>
+        <li><span data-l="my">ကတ်တိုင်းတွင် မြန်မာ၊ English၊ ไทย အမည်</span><span data-l="en">Names in Myanmar, English and Thai</span><span data-l="th">ชื่อ 3 ภาษา เมียนมา อังกฤษ ไทย</span></li>
+        <li><span data-l="my">☆ ဖြင့် သိမ်းထား၊ ပုံဖြင့် မျှဝေနိုင်</span><span data-l="en">Star your favourites and share a card as an image</span><span data-l="th">กดดาวเก็บไว้ และแชร์ไพ่เป็นรูปภาพ</span></li>
+      </ul>
     </div>
-    <div class="feature">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M7 16V9M12 16V5M17 16v-4"/></svg></div>
-      <h3><span data-l="my">ထီပေါက်စဉ် ရလဒ်</span><span data-l="en">Lottery results</span><span data-l="th">ผลสลากกินแบ่งรัฐบาล</span></h3>
-      <p><span data-l="my">ထိုင်းအစိုးရထီ ရလဒ် အပြည့်အစုံနှင့် ယခင်ပွဲစဉ် မှတ်တမ်း။</span><span data-l="en">Full Thai Government Lottery results and past draws.</span><span data-l="th">ผลรางวัลครบทุกรางวัลและผลย้อนหลัง</span></p>
+    <div class="media duo">
+      <div class="phone"><img src="img/s-cards.webp" width="600" height="1304" loading="lazy" alt="Dream cards screen"></div>
+      <div class="phone"><img src="img/s-card.webp" width="600" height="1304" loading="lazy" alt="Dream card detail"></div>
     </div>
-    <div class="feature">
-      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M4 12h16"/></svg></div>
-      <h3><span data-l="my">ထီလက်မှတ် တိုက်စစ်ခြင်း</span><span data-l="en">Ticket check</span><span data-l="th">ตรวจสลาก</span></h3>
-      <p><span data-l="my">ဂဏန်း ၆ လုံး ရိုက်ထည့် (သို့) လက်မှတ်ကို scan ဖတ်ပြီး ရလဒ်နှင့် တိုက်စစ်နိုင်ပါသည်။</span><span data-l="en">Type the 6 digits or scan the ticket to compare it with the published results.</span><span data-l="th">พิมพ์เลข 6 หลักหรือสแกนสลากเพื่อเทียบกับผลที่ประกาศ</span></p>
+  </section>
+
+  <!-- 2. dictionary -->
+  <section class="row flip rv">
+    <div class="text">
+      <div class="kicker">Dream dictionary</div>
+      <h2><span data-l="my">မြန်မာ့ အိပ်မက်အဘိဓာန်</span><span data-l="en">Myanmar dream dictionary</span><span data-l="th">พจนานุกรมความฝันพม่า</span></h2>
+      <p><span data-l="my">မက်ခဲ့သော အိပ်မက်ကို ရိုက်ရှာလိုက်ရုံဖြင့် ရိုးရာ အဓိပ္ပာယ်ကို ဖတ်ရှုနိုင်ပါသည်။</span><span data-l="en">Type what you dreamt and read its traditional meaning.</span><span data-l="th">พิมพ์สิ่งที่ฝันเห็น แล้วอ่านความหมายตามความเชื่อดั้งเดิม</span></p>
+      <ul class="ticks">
+        <li><span data-l="my">ရိုးရာ အိပ်မက် အဓိပ္ပာယ် ၄၄၀ ခု၊ က ခ ဂ အက္ခရာစဉ်ဖြင့် ရှာနိုင်</span><span data-l="en">440 traditional meanings, browsable A–Z (က ခ ဂ)</span><span data-l="th">ความหมายดั้งเดิม 440 รายการ เรียงตามตัวอักษรพม่า</span></li>
+        <li><span data-l="my">ကောသလမင်းကြီး၏ အိပ်မက် ၁၆ ပါး</span><span data-l="en">The 16 dreams of King Kosala</span><span data-l="th">ความฝัน 16 ประการของพระเจ้าปเสนทิโกศล</span></li>
+        <li><span data-l="my">အိပ်မက်အကြောင်း ဆောင်းပါးများ</span><span data-l="en">Short articles about dreams</span><span data-l="th">บทความเกี่ยวกับความฝัน</span></li>
+        <li><span data-l="my">ဆက်စပ် အိပ်မက်ကတ်သို့ တစ်ချက်နှိပ်ရုံ</span><span data-l="en">One tap to the matching dream card</span><span data-l="th">แตะครั้งเดียวไปยังไพ่ความฝันที่เกี่ยวข้อง</span></li>
+      </ul>
     </div>
-    <div class="feature">
+    <div class="media">
+      <div class="phone"><img src="img/s-dict.webp" width="600" height="1304" loading="lazy" alt="Dream dictionary screen"></div>
+    </div>
+  </section>
+
+  <!-- 3. results + ticket -->
+  <section class="row rv">
+    <div class="text">
+      <div class="kicker">Results &amp; ticket check</div>
+      <h2><span data-l="my">ထီပေါက်စဉ် နှင့် လက်မှတ် တိုက်စစ်ခြင်း</span><span data-l="en">Lottery results &amp; ticket check</span><span data-l="th">ผลสลาก และตรวจสลาก</span></h2>
+      <p><span data-l="my">ထိုင်းအစိုးရထီ (GLO) ထုတ်ပြန်သော ရလဒ်များကို အပြည့်အစုံ ကြည့်ရှုနိုင်ပါသည်။</span><span data-l="en">Full results published by the Thai Government Lottery Office (GLO).</span><span data-l="th">ผลรางวัลครบทุกรางวัลจากสำนักงานสลากกินแบ่งรัฐบาล</span></p>
+      <ul class="ticks">
+        <li><span data-l="my">ထီဖွင့်ရက်တွင် ဆုထွက်လာသည်နှင့် တန်းပြ</span><span data-l="en">On draw days, prizes appear as they are announced</span><span data-l="th">วันออกรางวัล แสดงผลทันทีที่ประกาศ</span></li>
+        <li><span data-l="my">ယခင်ပွဲစဉ် မှတ်တမ်း အပြည့်အစုံ</span><span data-l="en">Full history of past draws</span><span data-l="th">ผลย้อนหลังครบทุกงวด</span></li>
+        <li><span data-l="my">ဂဏန်း ၆ လုံး ရိုက်ထည့် (သို့) လက်မှတ်ကို Scan ဖြင့် စစ်</span><span data-l="en">Type the 6 digits or scan your ticket</span><span data-l="th">พิมพ์เลข 6 หลัก หรือสแกนสลาก</span></li>
+        <li><span data-l="my">လက်မှတ် သိမ်းထားလျှင် ရလဒ်ထွက်သည်နှင့် အလိုလို စစ်ပေး</span><span data-l="en">Saved tickets are checked automatically when results come out</span><span data-l="th">บันทึกสลากไว้ ระบบตรวจให้อัตโนมัติเมื่อผลออก</span></li>
+      </ul>
+    </div>
+    <div class="media duo">
+      <div class="phone"><img src="img/s-results.webp" width="600" height="1304" loading="lazy" alt="Lottery results screen"></div>
+      <div class="phone"><img src="img/s-ticket.webp" width="600" height="1304" loading="lazy" alt="Ticket check screen"></div>
+    </div>
+  </section>
+
+  <!-- 4. themes -->
+  <section class="row flip rv">
+    <div class="text">
+      <div class="kicker">Themes</div>
+      <h2><span data-l="my">Theme ၁၅ မျိုး</span><span data-l="en">15 beautiful themes</span><span data-l="th">ธีมสวยงาม 15 แบบ</span></h2>
+      <p><span data-l="my">ကိုယ်ကြိုက်သော အရောင်နှင့် နောက်ခံ animation ကို ရွေးချယ်ပါ။</span><span data-l="en">Pick the colours and gentle animated background you like.</span><span data-l="th">เลือกสีและพื้นหลังเคลื่อนไหวที่คุณชอบ</span></p>
+      <ul class="ticks">
+        <li><span data-l="my">သမုဒ္ဒရာ၊ တန်ဆောင်တိုင်ည၊ ရွှေတိဂုံ လပြည့်ည အပါအဝင်</span><span data-l="en">Including Ocean, Tazaungdaing Night and Golden Pagoda Night</span><span data-l="th">รวมถึงมหาสมุทร คืนเทศกาลตะซาวง์ดาย และคืนพระเจดีย์ชเวดากอง</span></li>
+        <li><span data-l="my">ရာသီအလိုက် အလိုအလျောက် ပြောင်းနိုင်</span><span data-l="en">Or let it change automatically with the seasons</span><span data-l="th">หรือให้เปลี่ยนอัตโนมัติตามฤดูกาล</span></li>
+        <li><span data-l="my">အဓိကအရောင်၊ စာလုံးအရွယ်၊ ထီပေါက်စဉ် ပြပုံ ၃ မျိုး</span><span data-l="en">Accent colour, text size and 3 result layouts</span><span data-l="th">สีหลัก ขนาดตัวอักษร และรูปแบบผลรางวัล 3 แบบ</span></li>
+      </ul>
+    </div>
+    <div class="media duo">
+      <div class="phone"><img src="img/s-themes.webp" width="600" height="1230" loading="lazy" alt="Theme settings"></div>
+      <div class="phone"><img src="img/s-results-gold.webp" width="600" height="1304" loading="lazy" alt="Tazaungdaing Night theme"></div>
+    </div>
+  </section>
+
+  <!-- more -->
+  <section class="grid3 rv">
+    <div class="tile">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
-      <h3><span data-l="my">ကံဇာတာ</span><span data-l="en">Fortune</span><span data-l="th">ดวงชะตา</span></h3>
-      <p><span data-l="my">ကံဇာတာ အကျိုးပေးမှု တွက်နိုင်ပြီး ဘယ်လမှာ အကျိုးပေးမလဲ ကြည့်နိုင်ပါသည်။</span><span data-l="en">See whether your horoscope is favourable and find your month of good fortune.</span><span data-l="th">ดูว่าดวงชะตาของคุณให้คุณหรือไม่ และหาเดือนที่นำโชคให้คุณ</span></p>
+      <h3><span data-l="my">ကံဇာတာ</span><span data-l="en">Myanmar astrology</span><span data-l="th">โหราศาสตร์พม่า</span></h3>
+      <p><span data-l="my">ကံဇာတာ အကျိုးပေးမှုနှင့် ဘယ်လမှာ အကျိုးပေးမလဲ တွက်နိုင် (ယဉ်ကျေးမှု ဗဟုသုတအဖြစ်)။</span><span data-l="en">Two traditional calculators, shown as cultural knowledge.</span><span data-l="th">เครื่องคำนวณแบบดั้งเดิม 2 แบบ เพื่อเป็นความรู้ทางวัฒนธรรม</span></p>
+    </div>
+    <div class="tile">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+      <h3><span data-l="my">ထီဖွင့်ရက် အသိပေးချက်</span><span data-l="en">Draw-day reminders</span><span data-l="th">แจ้งเตือนวันออกรางวัล</span></h3>
+      <p><span data-l="my">ထီဖွင့်ရက်တွင် သတိပေးချက် (ဖွင့်/ပိတ် ရွေးနိုင်)။</span><span data-l="en">Optional reminders on draw days — turn them on or off.</span><span data-l="th">แจ้งเตือนในวันออกรางวัล เปิด/ปิดได้</span></p>
+    </div>
+    <div class="tile">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3><span data-l="my">ကိုယ်ရေး လုံခြုံမှု</span><span data-l="en">Private by design</span><span data-l="th">ความเป็นส่วนตัว</span></h3>
+      <p><span data-l="my">အကောင့် မလို။ သိမ်းထားသော လက်မှတ်နှင့် ဆက်တင်များ ဖုန်းထဲတွင်သာ။</span><span data-l="en">No account. Saved tickets and settings stay on your phone.</span><span data-l="th">ไม่ต้องสมัครบัญชี สลากที่บันทึกและการตั้งค่าอยู่ในเครื่องเท่านั้น</span></p>
     </div>
   </section>
 
-  <p class="note">
+  <p class="note rv">
     <span data-l="my">ထီရလဒ်များကို သတင်းအချက်အလက်အဖြစ်သာ ပြသပါသည်။ တရားဝင်ရလဒ်ကို ထိုင်းအစိုးရထီရုံး (GLO) တွင် အတည်ပြုပါ။ ဤ app သည် ထီလက်မှတ် မရောင်းပါ။</span>
     <span data-l="en">Lottery results are shown for information only. Please verify official results with the Government Lottery Office of Thailand (GLO). This app does not sell tickets.</span>
     <span data-l="th">แสดงผลรางวัลเพื่อเป็นข้อมูลเท่านั้น โปรดตรวจสอบผลอย่างเป็นทางการกับสำนักงานสลากกินแบ่งรัฐบาล แอปนี้ไม่ได้จำหน่ายสลาก</span>
   </p>
 
-  <h2>
-    <span data-l="my">Khun Tech ၏ အခြား app</span>
-    <span data-l="en">More apps from Khun Tech</span>
-    <span data-l="th">แอปอื่นจาก Khun Tech</span>
+  <h2 class="more-h">
+    <span data-l="my">Khun Tech ၏ အခြား app</span><span data-l="en">More apps from Khun Tech</span><span data-l="th">แอปอื่นจาก Khun Tech</span>
   </h2>
-  <a class="more" href="myathai/">
+  <a class="more rv" href="myathai/">
     <img src="myathai/img/icon-256.png" alt="MyaThai Calendar icon" width="72" height="72">
     <div>
       <h3><span data-l="my">မြထိုင်း ပြက္ခဒိန်</span><span data-l="en">MyaThai Calendar</span><span data-l="th">ปฏิทินเมียนมา-ไทย</span></h3>
@@ -260,6 +352,7 @@
   <footer>
     <div class="links">
       <a href="https://play.google.com/store/apps/details?id=com.khuntech.athousanddreams" rel="noopener">Google Play</a>
+      <a href="https://apps.apple.com/app/id6841050368" rel="noopener">App Store</a>
       <a href="https://khunok.github.io/Lottery-Result/privacy.html">
         <span data-l="my">ကိုယ်ရေးအချက်အလက် မူဝါဒ</span><span data-l="en">Privacy Policy</span><span data-l="th">นโยบายความเป็นส่วนตัว</span>
       </a>
@@ -268,11 +361,12 @@
     </div>
     <div>© 2026 Khun Tech</div>
   </footer>
-</div>
+</main>
 
 <script>
   (function () {
     var root = document.documentElement;
+    root.classList.add('js');
     var buttons = document.querySelectorAll('.langs button');
     function set(lang) {
       root.setAttribute('lang', lang);
@@ -284,6 +378,14 @@
     var nav = (navigator.language || '').toLowerCase();
     set(saved || (nav.indexOf('th') === 0 ? 'th' : nav.indexOf('my') === 0 ? 'my' : nav.indexOf('en') === 0 ? 'en' : 'my'));
     buttons.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+
+    // reveal sections as they scroll in; without IntersectionObserver show everything
+    var items = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (el) { io.observe(el); });
   })();
 </script>
 </body>

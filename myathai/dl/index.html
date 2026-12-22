@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyaThai Calendar – Download</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://khunok.github.io/myathai/">
+<script>
+// QR on share cards lands here: send phones to their store, everyone else to the main page
+(function () {
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var url = ios ? 'https://apps.apple.com/app/id6841293188'
+    : /Android/.test(ua) ? 'https://play.google.com/store/apps/details?id=com.myathai.calendar'
+    : '../';
+  location.replace(url);
+})();
+</script>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:40px 16px;color:#0b4d41}a{color:#13705E;display:block;margin:12px;font-size:18px}</style>
+</head>
+<body>
+<p>မြထိုင်း ပြက္ခဒိန် · MyaThai Calendar</p>
+<a href="https://apps.apple.com/app/id6841293188">App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.myathai.calendar">Google Play</a>
+<a href="../">Website</a>
+</body>
+</html>
